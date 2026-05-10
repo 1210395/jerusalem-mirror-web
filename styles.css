@@ -721,3 +721,77 @@ h2.left { text-align: left; }
   .btn-primary.big { padding: 16px 36px; font-size: 13px; letter-spacing: 3px; }
   .screen-pad { padding: 24px 16px 32px; }
 }
+
+/* Mobile-preview shell on wide screens.
+   Pin the layout to a phone-width column even when viewed on a desktop. */
+@media (min-width: 481px) {
+  body {
+    background:
+      radial-gradient(ellipse at top, #1b1d0e 0%, transparent 60%),
+      linear-gradient(135deg, #0e0f03 0%, #131407 50%, #0e0f03 100%);
+    min-height: 100vh;
+    padding: 32px 0;
+  }
+
+  /* Constrain the fixed app bar to the same phone-width as main */
+  .appbar {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    top: 32px;
+    border-radius: 24px 24px 0 0;
+    border-left: 1px solid rgba(212, 175, 55, 0.15);
+    border-right: 1px solid rgba(212, 175, 55, 0.15);
+  }
+
+  main {
+    position: relative;
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: calc(100vh - 64px);
+    background: var(--bg);
+    box-shadow:
+      0 0 0 1px rgba(212, 175, 55, 0.15),
+      0 30px 80px rgba(0, 0, 0, 0.7),
+      0 0 120px rgba(212, 175, 55, 0.06);
+    border-radius: 0 0 24px 24px;
+    overflow: hidden;
+  }
+
+  /* Each screen sized to a phone-tall area inside the shell */
+  .screen {
+    min-height: calc(100vh - 64px - 64px); /* viewport - shell padding - appbar */
+  }
+
+  /* Welcome and result screens use full bleed inside the shell */
+  .welcome-screen .overlay,
+  .result-overlay {
+    height: calc(100vh - 64px - 64px);
+  }
+
+  /* Modal stays full-viewport (overlay across the whole desktop background) */
+  .modal { padding: 24px; }
+
+  /* Slim the screen padding a little to feel phone-native */
+  .screen-pad { padding: 24px 20px 32px; }
+
+  /* Capture frame fits inside the phone column */
+  .capture-frame { max-width: 360px; }
+
+  /* Costume grid: keep 2-up even on desktop because the shell is phone width */
+  .costume-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Detail grid: stack on phone shell */
+  .detail-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (min-width: 481px) and (max-height: 900px) {
+  body { padding: 0; }
+  .appbar { top: 0; border-radius: 0; }
+  main { border-radius: 0; min-height: 100vh; }
+  .screen { min-height: calc(100vh - 64px); }
+  .welcome-screen .overlay,
+  .result-overlay { height: calc(100vh - 64px); }
+}
