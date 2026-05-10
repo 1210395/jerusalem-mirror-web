@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jerusalem Heritage AI Mirror — step into Jerusalem's living history.">
+<title>Jerusalem Heritage AI Mirror</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Amiri:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="appbar">
+  <span class="material-icons-outlined gold">account_balance</span>
+  <h1 class="brand" data-i18n-en="JERUSALEM HERITAGE AI" data-i18n-ar="مرآة تراث القدس">JERUSALEM HERITAGE AI</h1>
+  <button id="lang-btn" class="lang-toggle">العربية</button>
+  <button id="home-btn" class="home-btn" hidden title="Home">
+    <span class="material-icons-outlined gold">home</span>
+  </button>
+</header>
+
+<main>
+
+  <!-- 0: Welcome -->
+  <section class="screen welcome-screen" data-screen="welcome">
+    <div class="hero" style="background-image: url('assets/welcome_hero.jpg')"></div>
+    <div class="overlay">
+      <div class="welcome-cta">
+        <button class="btn-primary big pulse" onclick="goTo('profile')"
+          data-i18n-en="START THE JOURNEY" data-i18n-ar="ابدأ الرحلة">START THE JOURNEY</button>
+        <p class="hint">
+          <span class="material-icons-outlined" style="font-size:14px;vertical-align:-3px">touch_app</span>
+          <span data-i18n-en="TAP TO BEGIN EXPERIENCE" data-i18n-ar="انقر للبدء">TAP TO BEGIN EXPERIENCE</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1: Profile -->
+  <section class="screen" data-screen="profile" hidden>
+    <div class="screen-pad">
+      <h2 data-i18n-en="Choose Your Reflection" data-i18n-ar="اختر انعكاسك">Choose Your Reflection</h2>
+      <p class="subhead" data-i18n-en="Select your gender to tailor the heritage mirror experience."
+         data-i18n-ar="اختر النوع لتخصيص تجربة المرآة التراثية.">
+        Select your gender to tailor the heritage mirror experience.
+      </p>
+      <div class="gender-grid">
+        <button class="gender-card" onclick="setGender('male')">
+          <span class="material-icons-outlined">male</span>
+          <span class="gender-label" data-i18n-en="MALE" data-i18n-ar="ذكر">MALE</span>
+        </button>
+        <button class="gender-card" onclick="setGender('female')">
+          <span class="material-icons-outlined">female</span>
+          <span class="gender-label" data-i18n-en="FEMALE" data-i18n-ar="أنثى">FEMALE</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: Costume picker -->
+  <section class="screen" data-screen="costume" hidden>
+    <div class="screen-pad">
+      <p class="eyebrow" data-i18n-en="HISTORICAL WARDROBE" data-i18n-ar="الخزانة التاريخية">HISTORICAL WARDROBE</p>
+      <h2 class="left" data-i18n-en="Choose a heritage garment to embody"
+          data-i18n-ar="اختر زياً تراثياً لتجسيده">
+        Choose a heritage garment to embody
+      </h2>
+      <div id="costume-grid" class="costume-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3: Garment detail -->
+  <section class="screen" data-screen="detail" hidden>
+    <div id="garment-hero" class="garment-hero"></div>
+    <div class="screen-pad detail-panel">
+      <div class="era-badge" id="garment-era"></div>
+      <h2 id="garment-name" class="left"></h2>
+      <p class="region" id="garment-region"></p>
+      <p class="desc left" id="garment-desc"></p>
+      <div class="detail-grid">
+        <div class="detail-block">
+          <span class="eyebrow" data-i18n-en="SIGNIFICANCE" data-i18n-ar="الأهمية">SIGNIFICANCE</span>
+          <p id="garment-sig"></p>
+        </div>
+        <div class="detail-block">
+          <span class="eyebrow" data-i18n-en="TECHNIQUE" data-i18n-ar="التقنية">TECHNIQUE</span>
+          <p id="garment-tech"></p>
+        </div>
+      </div>
+      <div class="heritage-fact">
+        <span class="eyebrow" data-i18n-en="HERITAGE FACT" data-i18n-ar="حقيقة تراثية">HERITAGE FACT</span>
+        <p id="garment-fact"></p>
+      </div>
+      <button class="btn-primary big" onclick="goTo('capture')"
+        data-i18n-en="START PHOTO SESSION" data-i18n-ar="ابدأ جلسة التصوير">
+        START PHOTO SESSION
+      </button>
+    </div>
+  </section>
+
+  <!-- 4: Capture -->
+  <section class="screen" data-screen="capture" hidden>
+    <div class="screen-pad">
+      <p class="hint" data-i18n-en="Align with the golden frame" data-i18n-ar="حاذِ نفسك مع الإطار الذهبي">Align with the golden frame</p>
+      <div class="capture-frame">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="canvas" hidden></canvas>
+        <img id="capture-preview" hidden alt="Captured photo">
+        <div class="silhouette" id="silhouette">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+        </div>
+        <div id="countdown" class="countdown" hidden></div>
+        <div id="capture-error" class="capture-error" hidden>
+          <span class="material-icons-outlined gold" style="font-size:48px">videocam_off</span>
+          <p id="capture-error-msg">Camera error</p>
+          <button class="btn-ghost small" onclick="startCamera()">Retry</button>
+        </div>
+      </div>
+      <div class="capture-actions">
+        <button id="start-capture" class="btn-primary big" onclick="startCountdown()"
+          data-i18n-en="START" data-i18n-ar="ابدأ">START</button>
+        <div id="post-capture" hidden style="display:flex;gap:12px;">
+          <button class="btn-ghost" onclick="retake()" data-i18n-en="RETAKE" data-i18n-ar="إعادة">RETAKE</button>
+          <button class="btn-primary" onclick="afterCapture()" data-i18n-en="CONTINUE" data-i18n-ar="متابعة">CONTINUE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5: Processing -->
+  <section class="screen" data-screen="processing" hidden>
+    <div class="processing">
+      <div class="compass">
+        <span class="material-icons-outlined gold compass-icon">account_balance</span>
+      </div>
+      <p id="status-text" class="status-text"></p>
+      <div id="processing-error" class="error-panel" hidden>
+        <p id="processing-error-msg"></p>
+        <button class="btn-ghost small" onclick="startGeneration()" data-i18n-en="RETRY" data-i18n-ar="إعادة المحاولة">RETRY</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6: Result -->
+  <section class="screen result-screen" data-screen="result" hidden>
+    <img id="result-img" alt="Heritage Reflection">
+    <div class="result-vignette"></div>
+    <div class="result-overlay">
+      <div class="result-card glass">
+        <p class="eyebrow" data-i18n-en="YOUR HERITAGE REFLECTION" data-i18n-ar="انعكاسك التراثي">YOUR HERITAGE REFLECTION</p>
+        <h2 id="result-name" class="left"></h2>
+        <p class="region" id="result-region"></p>
+      </div>
+      <div class="result-actions">
+        <button class="btn-ghost" onclick="reset()" data-i18n-en="START OVER" data-i18n-ar="ابدأ من جديد">START OVER</button>
+        <button id="share-btn" class="btn-primary" onclick="openShareDialog()"
+          data-i18n-en="SHARE" data-i18n-ar="شارك">SHARE</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Share modal -->
+<div id="share-modal" class="modal" hidden>
+  <div class="modal-content">
+    <p class="eyebrow" data-i18n-en="YOUR SOUVENIR" data-i18n-ar="تذكارك">YOUR SOUVENIR</p>
+    <h3 class="modal-title" data-i18n-en="Scan to get your reflection" data-i18n-ar="امسح الرمز للحصول على صورتك">Scan to get your reflection</h3>
+    <div class="qr-wrap"><div id="qr"></div></div>
+    <p id="qr-costume" class="qr-costume"></p>
+    <p class="muted" data-i18n-en="Opens a heritage download page" data-i18n-ar="يفتح صفحة تنزيل تراثية">Opens a heritage download page</p>
+    <button class="btn-primary full" onclick="closeShareDialog()"
+      data-i18n-en="CLOSE" data-i18n-ar="إغلاق">CLOSE</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="costumes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
